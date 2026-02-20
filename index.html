@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cypress Counseling Center | Ann Arbor Therapy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--earth:#2B2420;--earth2:#332C27;--earth3:#3C342E;--clay:#B07356;--clay-l:#C8906F;--clay-xl:#DEAC8E;--clay-p:rgba(176,115,86,.07);--sage:#6B9177;--sage-l:#8FB8A0;--cream:#FBF7F2;--cream2:#F3EDE5;--warm:#E8DED2;--wh:#FEFCF9;--char:#2C2825;--txt:#5A534D;--txt-l:#8A827A;--fd:'Fraunces',Georgia,serif;--fb:'Outfit',sans-serif;--mw:1200px;--sp:clamp(5rem,10vw,8rem)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--fb);background:var(--cream);color:var(--txt);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{cursor:pointer;border:none;background:none;font-family:inherit}
+.rv{opacity:0;transform:translateY(28px);transition:all .9s cubic-bezier(.22,1,.36,1)}.rv.v{opacity:1;transform:translateY(0)}.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .4s}
+.nav.sc{background:rgba(251,247,242,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(176,115,86,.06)}
+.nw{width:90%;max-width:var(--mw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:1.15rem 0}
+.nlogo{font-family:var(--fd);font-size:1.2rem;font-weight:400;color:var(--char)}.nlogo em{font-style:italic;color:var(--clay)}
+.nlinks{display:flex;align-items:center;gap:1.75rem;list-style:none}
+.nlinks a{font-size:.78rem;font-weight:500;letter-spacing:.02em;color:var(--txt-l);transition:color .3s}.nlinks a:hover{color:var(--clay)}
+.nphone{font-weight:600;color:var(--clay)!important;font-size:.82rem!important}
+.ncta{padding:.55rem 1.35rem;background:var(--clay);color:var(--wh)!important;font-weight:600;border-radius:50px;transition:background .3s;font-size:.78rem!important}.ncta:hover{background:var(--clay-l)}
+.nmob{display:none;width:28px;flex-direction:column;gap:6px;padding:2px 0}.nmob i{display:block;height:2px;background:var(--char);border-radius:2px}
+
+/* HERO — centered with organic blobs */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:7rem 2rem 5rem}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.6}
+.hero-blob-1{width:500px;height:500px;background:rgba(176,115,86,.08);top:-10%;right:-5%}
+.hero-blob-2{width:400px;height:400px;background:rgba(107,145,119,.06);bottom:-5%;left:-5%}
+.hero-blob-3{width:250px;height:250px;background:rgba(176,115,86,.05);top:40%;left:15%}
+.hero-content{position:relative;z-index:2;max-width:720px}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:2rem;opacity:0;animation:fadeUp .8s ease .15s forwards}
+.hero-tag::before,.hero-tag::after{content:'';width:24px;height:1px;background:var(--clay)}
+.hero h1{font-family:var(--fd);font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:300;line-height:1.15;color:var(--char);margin-bottom:1.5rem;opacity:0;animation:fadeUp 1s ease .25s forwards}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--clay)}
+.hero-sub{font-size:1.1rem;font-weight:300;color:var(--txt-l);line-height:1.85;max-width:540px;margin:0 auto 2.5rem;opacity:0;animation:fadeUp 1s ease .4s forwards}
+.hero-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 1s ease .55s forwards}
+.btn-p{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:var(--clay);color:var(--wh);font-size:.85rem;font-weight:500;border-radius:50px;transition:all .3s}
+.btn-p:hover{background:var(--clay-l);transform:translateY(-1px);box-shadow:0 8px 25px rgba(176,115,86,.2)}
+.btn-p svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.btn-s{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;border:1.5px solid var(--warm);color:var(--txt);font-size:.85rem;font-weight:500;border-radius:50px;transition:all .3s}
+.btn-s svg{width:16px;height:16px;stroke:var(--clay);fill:none;stroke-width:1.5}
+.btn-s:hover{border-color:var(--clay);background:var(--clay-p)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--txt-l);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;opacity:0;animation:fadeUp .8s ease .8s forwards}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--clay),transparent);animation:scrollPulse 2s ease infinite}
+
+/* HORIZONTAL SCROLL AUDIENCE */
+.audience{padding:var(--sp) 0;overflow:hidden}
+.aud-head{width:90%;max-width:var(--mw);margin:0 auto 3rem}
+.sl{font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:.75rem}
+.st{font-family:var(--fd);font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:300;color:var(--char);line-height:1.2}
+.ss{font-size:.95rem;font-weight:300;color:var(--txt-l);margin-top:.75rem;max-width:480px;line-height:1.75}
+.aud-track{display:flex;gap:1.5rem;padding:0 5%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.aud-track::-webkit-scrollbar{display:none}
+.aud-card{flex:0 0 280px;scroll-snap-align:start;background:var(--wh);border-radius:20px;padding:2.25rem;border:1px solid rgba(176,115,86,.04);transition:all .4s}
+.aud-card:hover{box-shadow:0 12px 40px rgba(176,115,86,.08);transform:translateY(-4px)}
+.aud-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
+.aud-icon svg{width:22px;height:22px;stroke-width:1.5;fill:none}
+.aud-icon-a{background:rgba(176,115,86,.08)}.aud-icon-a svg{stroke:var(--clay)}
+.aud-icon-b{background:rgba(107,145,119,.08)}.aud-icon-b svg{stroke:var(--sage)}
+.aud-card h3{font-family:var(--fd);font-size:1.15rem;font-weight:400;color:var(--char);margin-bottom:.5rem}
+.aud-card p{font-size:.88rem;font-weight:300;color:var(--txt-l);line-height:1.7}
+.aud-hint{width:90%;max-width:var(--mw);margin:1.5rem auto 0;font-size:.7rem;color:var(--txt-l);display:none}
+
+/* PHILOSOPHY — asymmetric */
+.phil{padding:var(--sp) 0;background:var(--earth);color:var(--cream);position:relative;overflow:hidden}
+.phil-w{width:90%;max-width:var(--mw);margin:0 auto;position:relative;z-index:2}
+.phil-top{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:end;margin-bottom:4rem}
+.phil-left h2{font-family:var(--fd);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:300;line-height:1.2}
+.phil-left h2 em{font-style:italic;font-weight:400;color:var(--clay-xl)}
+.phil-right{padding-top:3rem}.phil-right p{font-size:1rem;font-weight:300;color:rgba(251,247,242,.6);line-height:1.9}
+.phil-imgs{display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem}
+.phil-img{border-radius:16px;overflow:hidden;position:relative}
+.phil-img-tall{aspect-ratio:3/4;background:var(--earth2)}
+.phil-img-wide{aspect-ratio:4/3;background:var(--earth3);align-self:end}
+.phil-img-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(251,247,242,.15);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.phil-qf{position:absolute;bottom:2rem;left:-2rem;right:2rem;background:rgba(43,36,32,.85);backdrop-filter:blur(10px);border-radius:14px;padding:1.75rem 2rem;border:1px solid rgba(176,115,86,.1);z-index:3}
+.phil-qf blockquote{font-family:var(--fd);font-size:1rem;font-style:italic;font-weight:300;color:var(--clay-xl);line-height:1.6}
+.phil-qf cite{display:block;font-family:var(--fb);font-style:normal;font-size:.72rem;color:rgba(251,247,242,.35);margin-top:.5rem}
+.phil-values{display:flex;gap:3rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(176,115,86,.08)}
+.pv{flex:1}.pv-label{font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-xl);margin-bottom:.4rem}
+.pv-text{font-size:.9rem;font-weight:300;color:rgba(251,247,242,.55);line-height:1.65}
+
+/* BENTO SERVICES */
+.svc{padding:var(--sp) 0;background:var(--cream2)}
+.svc-w{width:90%;max-width:var(--mw);margin:0 auto}
+.svc-head{margin-bottom:3.5rem}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.bento-card{background:var(--wh);border-radius:16px;padding:2.25rem;border:1px solid rgba(0,0,0,.03);transition:all .45s;position:relative;overflow:hidden}
+.bento-card:hover{box-shadow:0 12px 40px rgba(0,0,0,.04);transform:translateY(-3px)}
+.bento-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--clay);transform:scaleX(0);transition:transform .4s;transform-origin:left;border-radius:0 0 16px 16px}
+.bento-card:hover::before{transform:scaleX(1)}
+.bento-lg{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.bento-lg .bv{aspect-ratio:4/3;background:var(--cream2);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--txt-l);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.bento-num{font-family:var(--fd);font-size:3rem;font-weight:300;color:var(--clay);opacity:.15;line-height:1;margin-bottom:1rem}
+.bento-card h3{font-family:var(--fd);font-size:1.1rem;font-weight:400;color:var(--char);margin-bottom:.5rem}
+.bento-card p{font-size:.86rem;font-weight:300;color:var(--txt-l);line-height:1.7}
+
+/* FULL-WIDTH QUOTE */
+.fwq{padding:clamp(3rem,7vw,5rem) 0;background:var(--cream);text-align:center}
+.fwq blockquote{font-family:var(--fd);font-size:clamp(1.4rem,2.5vw,2rem);font-weight:300;font-style:italic;color:var(--char);line-height:1.45;max-width:700px;margin:0 auto}
+.fwq blockquote em{color:var(--clay);font-weight:400}
+.fwq cite{display:block;font-family:var(--fb);font-size:.75rem;font-style:normal;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--txt-l);margin-top:1.25rem}
+
+/* VERTICAL TIMELINE */
+.gs{padding:var(--sp) 0;background:var(--cream)}
+.gs-w{width:90%;max-width:var(--mw);margin:0 auto}
+.gs-layout{display:grid;grid-template-columns:.35fr .65fr;gap:4rem;align-items:start}
+.gs-steps{position:relative;padding-left:3rem}
+.gs-line{position:absolute;left:11px;top:12px;bottom:12px;width:1px;background:linear-gradient(to bottom,var(--clay),var(--warm))}
+.gs-step{position:relative;margin-bottom:3rem}.gs-step:last-child{margin-bottom:0}
+.gs-dot{position:absolute;left:-3rem;top:4px;width:23px;height:23px;border-radius:50%;border:2px solid var(--clay);background:var(--cream);display:flex;align-items:center;justify-content:center;z-index:2;transition:all .4s}
+.gs-dot span{width:9px;height:9px;border-radius:50%;background:var(--clay);transition:all .4s}
+.gs-step:hover .gs-dot{background:var(--clay)}.gs-step:hover .gs-dot span{background:var(--wh)}
+.gs-step h3{font-family:var(--fd);font-size:1.15rem;font-weight:400;color:var(--char);margin-bottom:.4rem}
+.gs-step p{font-size:.9rem;font-weight:300;color:var(--txt-l);line-height:1.75}
+
+/* TESTIMONIALS — asymmetric */
+.tst{padding:var(--sp) 0;background:var(--earth);color:var(--cream);position:relative;overflow:hidden}
+.tst-w{width:90%;max-width:var(--mw);margin:0 auto;position:relative;z-index:2}
+.tst-head{text-align:center;margin-bottom:4rem}
+.tst-head .sl{justify-content:center;display:flex;color:var(--clay-xl)}.tst-head .st{color:var(--wh)}
+.tst-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem}
+.tst-big{background:rgba(255,255,255,.03);border:1px solid rgba(176,115,86,.08);border-radius:20px;padding:3rem;position:relative}
+.tst-big-qm{font-family:var(--fd);font-size:8rem;line-height:1;color:var(--clay);opacity:.08;position:absolute;top:-.5rem;left:1.5rem}
+.tst-stars{display:flex;gap:3px;margin-bottom:1.25rem}.tst-stars svg{width:14px;height:14px;fill:var(--clay-l)}
+.tst-big blockquote{font-family:var(--fd);font-size:1.2rem;font-weight:300;font-style:italic;color:rgba(251,247,242,.8);line-height:1.7;margin-bottom:1.5rem;position:relative;z-index:2}
+.tst-big .ta{font-weight:500;color:var(--wh);font-size:.85rem}.tst-big .tv{font-size:.72rem;color:var(--txt-l);margin-top:.15rem}
+.tst-stack{display:flex;flex-direction:column;gap:1.5rem}
+.tst-sm{background:rgba(255,255,255,.02);border:1px solid rgba(176,115,86,.06);border-radius:16px;padding:1.75rem;transition:all .4s}
+.tst-sm:hover{border-color:rgba(176,115,86,.15);background:rgba(255,255,255,.04)}
+.tst-sm blockquote{font-size:.9rem;font-weight:300;font-style:italic;color:rgba(251,247,242,.6);line-height:1.7;margin-bottom:1rem}
+.tst-sm .ta{font-weight:500;color:var(--wh);font-size:.8rem}.tst-sm .tv{font-size:.7rem;color:var(--txt-l);margin-top:.1rem}
+
+/* FAQ — centered narrow */
+.faq{padding:var(--sp) 0;background:var(--cream2)}
+.faq-w{width:90%;max-width:720px;margin:0 auto}
+.faq-head{text-align:center;margin-bottom:3rem}.faq-head .sl{justify-content:center;display:flex}
+.fis{border-top:1px solid rgba(0,0,0,.06)}.fi{border-bottom:1px solid rgba(0,0,0,.06)}
+.fq{display:flex;align-items:center;justify-content:space-between;width:100%;padding:1.3rem 0;text-align:left;font-family:var(--fd);font-size:1rem;font-weight:400;color:var(--char);cursor:pointer;transition:color .3s}
+.fq:hover{color:var(--clay)}
+.fq svg{width:20px;height:20px;stroke:var(--txt-l);fill:none;stroke-width:1.5;flex-shrink:0;transition:transform .3s,stroke .3s}
+.fi.op .fq svg{transform:rotate(45deg);stroke:var(--clay)}
+.fa{max-height:0;overflow:hidden;transition:max-height .4s ease}.fi.op .fa{max-height:250px}
+.fa p{padding-bottom:1.25rem;font-size:.9rem;font-weight:300;color:var(--txt-l);line-height:1.75}
+
+/* CONTACT — centered card */
+.contact{padding:var(--sp) 0;background:var(--cream)}
+.con-w{width:90%;max-width:900px;margin:0 auto}
+.con-head{text-align:center;margin-bottom:3.5rem}.con-head .st{margin-bottom:.75rem}
+.con-head p{font-size:1rem;font-weight:300;color:var(--txt-l);max-width:480px;margin:0 auto;line-height:1.8}
+.con-card{background:var(--wh);border-radius:24px;padding:3rem;border:1px solid rgba(176,115,86,.06);box-shadow:0 8px 40px rgba(0,0,0,.03)}
+.con-top{display:flex;justify-content:center;gap:3rem;margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid rgba(0,0,0,.04);flex-wrap:wrap}
+.con-item{display:flex;align-items:center;gap:.75rem}
+.con-ic{width:42px;height:42px;border-radius:50%;background:var(--clay-p);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.con-ic svg{width:18px;height:18px;stroke:var(--clay);fill:none;stroke-width:1.5}
+.con-label{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-l)}
+.con-val{font-size:.92rem;font-weight:500;color:var(--char)}.con-val a{transition:color .3s}.con-val a:hover{color:var(--clay)}
+.con-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:.25rem}.fg.full{grid-column:1/-1}
+.fg label{display:block;font-size:.68rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-l);margin-bottom:.35rem}
+.fg input,.fg textarea,.fg select{width:100%;padding:.8rem 1rem;background:var(--cream);border:1.5px solid rgba(0,0,0,.06);border-radius:10px;color:var(--char);font-family:var(--fb);font-size:.88rem;outline:none;transition:border-color .3s}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(0,0,0,.2)}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--clay)}
+.fg textarea{resize:vertical;min-height:80px}
+.con-submit{grid-column:1/-1;text-align:center;margin-top:.5rem}
+.bf{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 3rem;background:var(--clay);color:var(--wh);font-size:.82rem;font-weight:600;letter-spacing:.06em;border:none;border-radius:50px;cursor:pointer;transition:all .3s}
+.bf:hover{background:var(--clay-l);transform:translateY(-1px);box-shadow:0 8px 25px rgba(176,115,86,.2)}
+
+/* FOOTER */
+.ft{padding:2.5rem 0;background:var(--earth)}
+.ft-w{width:90%;max-width:var(--mw);margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.ft-brand{font-family:var(--fd);font-size:.9rem;color:rgba(251,247,242,.25)}.ft-brand em{color:var(--clay-l);font-style:italic}
+.ft-copy{font-size:.7rem;color:rgba(251,247,242,.15)}
+.ft-soc{display:flex;gap:.5rem}
+.ft-soc a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(176,115,86,.1);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.ft-soc a:hover{background:var(--clay);border-color:var(--clay)}
+.ft-soc svg{width:14px;height:14px;fill:rgba(251,247,242,.3)}
+
+/* STICKY MOBILE */
+.sb{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99;background:var(--wh);border-top:1px solid rgba(176,115,86,.06);padding:.65rem 1rem;box-shadow:0 -4px 20px rgba(0,0,0,.04)}
+.sbi{display:flex;gap:.65rem}
+.sb .btn-p{flex:1;justify-content:center;padding:.8rem;font-size:.8rem;border-radius:50px}
+.sb .sbc{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(176,115,86,.15);border-radius:50%;flex-shrink:0}
+.sb .sbc svg{width:18px;height:18px;stroke:var(--clay);fill:none;stroke-width:2}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+.nlinks{display:none}.nmob{display:flex}
+.nlinks.op{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--cream);padding:1.5rem 5%;gap:.25rem;border-bottom:1px solid rgba(176,115,86,.06);box-shadow:0 8px 20px rgba(0,0,0,.03)}
+.nlinks.op a{padding:.75rem 0;font-size:.9rem;border-bottom:1px solid rgba(0,0,0,.03)}
+.nlinks.op .ncta{display:block;text-align:center;margin-top:.5rem;padding:.85rem}
+.phil-top{grid-template-columns:1fr;gap:2rem}.phil-imgs{grid-template-columns:1fr}.phil-img-wide{display:none}
+.phil-qf{left:0;right:0;bottom:1.5rem}.phil-values{flex-direction:column;gap:1.5rem}
+.bento{grid-template-columns:1fr}.bento-lg{grid-column:span 1;grid-template-columns:1fr}.bento-lg .bv{display:none}
+.tst-grid{grid-template-columns:1fr}.gs-layout{grid-template-columns:1fr;gap:2rem}
+.con-form{grid-template-columns:1fr}.sb{display:block}.ft{padding-bottom:calc(2.5rem + 60px)}.aud-hint{display:block}
+}
+@media(max-width:600px){
+.hero h1{font-size:2.4rem}.hero-actions{flex-direction:column;width:100%;max-width:320px;margin:0 auto}
+.btn-p,.btn-s{width:100%;justify-content:center}.con-card{padding:2rem}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="nw">
+<a href="#" class="nlogo">Cypress <em>Counseling</em></a>
+<ul class="nlinks" id="nL">
+<li><a href="#audience">Who We Help</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#philosophy">About</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="tel:7343693180" class="nphone">(734) 369-3180</a></li>
+<li><a href="#contact" class="ncta">Get Started</a></li>
+</ul>
+<button class="nmob" id="nT" aria-label="Menu"><i></i><i></i><i></i></button>
+</div></nav>
+
+<section class="hero">
+<div class="hero-bg"><div class="hero-blob hero-blob-1"></div><div class="hero-blob hero-blob-2"></div><div class="hero-blob hero-blob-3"></div></div>
+<div class="hero-content">
+<div class="hero-tag">Ann Arbor Therapy & Counseling</div>
+<h1>Support to heal, grow,<br/>and <em>transform.</em></h1>
+<p class="hero-sub">Compassionate therapy for teens, adults, and couples — deeply rooted in science and creative solutions. In-person in Ann Arbor or from the comfort of home.</p>
+<div class="hero-actions">
+<a href="#contact" class="btn-p"><span>Start Your Journey</span><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+<a href="tel:7343693180" class="btn-s"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (734) 369-3180</a>
+</div>
+</div>
+<div class="hero-scroll"><span>Scroll</span><div class="hero-scroll-line"></div></div>
+</section>
+
+<section class="audience" id="audience">
+<div class="aud-head rv"><div class="sl">Who We Help</div><h2 class="st">Therapy for every chapter of life</h2></div>
+<div class="aud-track">
+<div class="aud-card rv"><div class="aud-icon aud-icon-a"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><h3>Adults</h3><p>Anxiety, depression, trauma, life transitions, identity, and personal growth.</p></div>
+<div class="aud-card rv rd1"><div class="aud-icon aud-icon-b"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Teens</h3><p>Social pressure, school stress, emotional regulation, self-esteem, and identity.</p></div>
+<div class="aud-card rv rd2"><div class="aud-icon aud-icon-a"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><h3>Children</h3><p>Behavioral challenges, anxiety, family changes, play therapy, and developmental support.</p></div>
+<div class="aud-card rv rd3"><div class="aud-icon aud-icon-b"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h3>Relationships</h3><p>Communication, conflict resolution, intimacy, trust repair, and reconnection.</p></div>
+<div class="aud-card rv rd4"><div class="aud-icon aud-icon-a"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Group Therapy</h3><p>Shared healing in a supportive, facilitated setting with others who understand.</p></div>
+</div>
+<div class="aud-hint">← Swipe to explore →</div>
+</section>
+
+<section class="phil" id="philosophy"><div class="phil-w">
+<div class="phil-top">
+<div class="phil-left rv"><h2>A place that feels<br/>like a <em>second home.</em></h2></div>
+<div class="phil-right rv rd1"><p>At Cypress, every member of our team creates an environment where you feel safe, valued, and heard. We want you to experience the calm of knowing you've found the place you've been searching for — from day one.</p></div>
+</div>
+<div class="phil-imgs">
+<div class="phil-img phil-img-tall rv"><div class="phil-img-ph">[ Office / Team Photo ]</div><div class="phil-qf"><blockquote>"Love for oneself and others is a powerful force for change."</blockquote><cite>— Jessica Bowlyne</cite></div></div>
+<div class="phil-img phil-img-wide rv rd1"><div class="phil-img-ph">[ Session / Space Photo ]</div></div>
+</div>
+<div class="phil-values rv">
+<div class="pv"><div class="pv-label">Inclusive</div><div class="pv-text">We celebrate diversity and welcome clients from all backgrounds and walks of life.</div></div>
+<div class="pv"><div class="pv-label">Scientific</div><div class="pv-text">Evidence-based methods combined with creative approaches for sustainable results.</div></div>
+<div class="pv"><div class="pv-label">Human</div><div class="pv-text">Be prepared to laugh, cry, and be truly understood. This is a judgment-free zone.</div></div>
+</div>
+</div></section>
+
+<section class="svc" id="services"><div class="svc-w">
+<div class="svc-head rv"><div class="sl">Types of Therapy</div><h2 class="st">Approaches that create lasting change</h2><p class="ss">We pair you with the therapist and methods that suit your specific needs.</p></div>
+<div class="bento">
+<div class="bento-card bento-lg rv"><div><div class="bento-num">01</div><h3>CBT & Talk Therapy</h3><p>Identify and shift negative thought patterns. Build practical skills for managing anxiety, depression, and everyday challenges.</p></div><div class="bv">[ Therapy Photo ]</div></div>
+<div class="bento-card rv rd1"><div class="bento-num">02</div><h3>EMDR & Trauma</h3><p>Process traumatic memories and reduce their hold on your daily life through proven techniques.</p></div>
+<div class="bento-card rv"><div class="bento-num">03</div><h3>Play & Art Therapy</h3><p>Creative approaches especially powerful for children and teens to express emotions safely.</p></div>
+<div class="bento-card rv rd1"><div class="bento-num">04</div><h3>Couples Counseling</h3><p>Rebuild trust, improve communication, and deepen intimacy through structured relationship work.</p></div>
+<div class="bento-card bento-lg rv rd2"><div><div class="bento-num">05</div><h3>Teletherapy</h3><p>The same exceptional clinical care, wherever you're most comfortable. Secure video sessions available throughout Michigan.</p></div><div class="bv">[ Remote Session Photo ]</div></div>
+</div>
+</div></section>
+
+<div class="fwq rv"><div><blockquote>Everyone has the potential to live a happy and fulfilling life — with the right <em>tools and support.</em></blockquote><cite>Cypress Counseling Center</cite></div></div>
+
+<section class="gs"><div class="gs-w"><div class="gs-layout">
+<div class="rv"><div class="sl">Getting Started</div><h2 class="st">Your first steps</h2><p class="ss" style="margin-top:.75rem">We make it simple, so all you have to focus on is showing up.</p></div>
+<div class="gs-steps"><div class="gs-line"></div>
+<div class="gs-step rv"><div class="gs-dot"><span></span></div><h3>Reach out</h3><p>Call us or fill out the contact form. We'll learn about what you're looking for and answer any questions.</p></div>
+<div class="gs-step rv rd1"><div class="gs-dot"><span></span></div><h3>Get matched</h3><p>We pair you with the therapist and approach that best fits your personality, goals, and needs.</p></div>
+<div class="gs-step rv rd2"><div class="gs-dot"><span></span></div><h3>Start your first session</h3><p>Meet your therapist, share your story, and begin building a plan together. No pressure — just a conversation.</p></div>
+<div class="gs-step rv rd3"><div class="gs-dot"><span></span></div><h3>Transform</h3><p>With ongoing support and evidence-based tools, experience real, sustainable change in your life.</p></div>
+</div>
+</div></div></section>
+
+<section class="tst"><div class="tst-w">
+<div class="tst-head rv"><div class="sl">Client Stories</div><h2 class="st">You're in good hands</h2></div>
+<div class="tst-grid">
+<div class="tst-big rv"><div class="tst-big-qm">&ldquo;</div><div class="tst-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><blockquote>"From the first session, I knew I'd found the right place. My therapist made me feel completely at ease — like I was talking to someone who genuinely understood. The tools I've learned have changed how I navigate every day."</blockquote><div class="ta">Client Review</div><div class="tv">Individual Therapy — Adult</div></div>
+<div class="tst-stack">
+<div class="tst-sm rv rd1"><div class="tst-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><blockquote>"Cypress helped our family through an incredibly hard time. The environment is warm and the staff truly cares."</blockquote><div class="ta">Client Review</div><div class="tv">Family Therapy</div></div>
+<div class="tst-sm rv rd2"><div class="tst-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><blockquote>"My teenager was struggling and I didn't know how to help. Cypress gave her a safe space and us real strategies."</blockquote><div class="ta">Client Review</div><div class="tv">Teen Therapy</div></div>
+</div>
+</div>
+</div></section>
+
+<section class="faq" id="faq"><div class="faq-w">
+<div class="faq-head rv"><div class="sl">FAQ</div><h2 class="st">Common questions</h2></div>
+<div class="fis">
+<div class="fi rv"><button class="fq" onclick="this.parentElement.classList.toggle('op')">How do I get started?<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="fa"><p>Call us at (734) 369-3180 or use the contact form. We'll learn about your needs and pair you with the right therapist.</p></div></div>
+<div class="fi rv"><button class="fq" onclick="this.parentElement.classList.toggle('op')">Do you offer teletherapy?<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="fa"><p>Yes — secure video sessions so you can work with your therapist from wherever you're most comfortable.</p></div></div>
+<div class="fi rv"><button class="fq" onclick="this.parentElement.classList.toggle('op')">Do you work with children?<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="fa"><p>Absolutely. We have therapists who specialize in children and adolescents using creative approaches like play and art therapy.</p></div></div>
+<div class="fi rv"><button class="fq" onclick="this.parentElement.classList.toggle('op')">Do you accept insurance?<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="fa"><p>We accept many insurance plans. Call us or visit our Insurance & Forms page to verify your coverage.</p></div></div>
+<div class="fi rv"><button class="fq" onclick="this.parentElement.classList.toggle('op')">What should I expect at my first session?<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="fa"><p>Your first session is about getting to know you — your story, goals, and what matters most. No pressure, just a conversation.</p></div></div>
+</div>
+</div></section>
+
+<section class="contact" id="contact"><div class="con-w">
+<div class="con-head rv"><div class="sl" style="justify-content:center;display:flex">Get in Touch</div><h2 class="st">Ready to take the first step?</h2><p>It takes courage to reach out. We're here when you're ready.</p></div>
+<div class="con-card rv">
+<div class="con-top">
+<div class="con-item"><div class="con-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="con-label">Ann Arbor</div><div class="con-val"><a href="tel:7343693180">(734) 369-3180</a></div></div></div>
+<div class="con-item"><div class="con-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="con-label">Farmington Hills</div><div class="con-val"><a href="tel:2489700202">(248) 970-0202</a></div></div></div>
+<div class="con-item"><div class="con-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div><div class="con-label">Remote</div><div class="con-val">Teletherapy Statewide</div></div></div>
+</div>
+<div class="con-form">
+<div class="fg"><label>Your Name</label><input type="text" placeholder="Jane Smith"/></div>
+<div class="fg"><label>Phone</label><input type="tel" placeholder="(555) 123-4567"/></div>
+<div class="fg"><label>Email</label><input type="email" placeholder="you@email.com"/></div>
+<div class="fg"><label>Who is this for?</label><select><option value="" disabled selected>Select...</option><option>Myself (Adult)</option><option>My Teen</option><option>My Child</option><option>My Relationship</option><option>Group Therapy</option><option>Not Sure</option></select></div>
+<div class="fg full"><label>Tell us a little</label><textarea placeholder="Share whatever feels comfortable..."></textarea></div>
+<div class="con-submit"><button class="bf" type="button">Send Message</button></div>
+</div>
+</div>
+</div></section>
+
+<footer class="ft"><div class="ft-w">
+<div class="ft-brand">Cypress <em>Counseling Center</em></div>
+<div class="ft-copy">&copy; 2026 Cypress Counseling Center, P.C. Ann Arbor & Farmington Hills, MI.</div>
+<div class="ft-soc">
+<a href="https://www.facebook.com/CypressCounselingCenterPC" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+<a href="https://www.instagram.com/cypresscounselingcenter/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+</div>
+</div></footer>
+
+<div class="sb"><div class="sbi">
+<a href="#contact" class="btn-p"><span>Get Started</span></a>
+<a href="tel:7343693180" class="sbc" aria-label="Call"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+</div></div>
+
+<script>
+const n=document.getElementById('nav');window.addEventListener('scroll',()=>n.classList.toggle('sc',scrollY>50));
+const t=document.getElementById('nT'),l=document.getElementById('nL');t.addEventListener('click',()=>l.classList.toggle('op'));l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('op')));
+const o=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');o.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.rv').forEach(e=>o.observe(e));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+</script>
+</body>
+</html>
